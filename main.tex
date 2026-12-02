@@ -1,0 +1,358 @@
+\documentclass[11pt,letterpaper]{report}
+
+% ===================== PAQUETES =====================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=3cm,right=3cm,top=2cm,bottom=2.5cm,headheight=14pt]{geometry}
+\usepackage{helvet}                 
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage[spanish]{babel}
+
+\definecolor{uppurple}{HTML}{660066}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=uppurple,
+    urlcolor=uppurple,
+    citecolor=black,
+    pdftitle={Proyecto de Estadía Profesional}
+}
+
+% ===================== DATOS DEL PROYECTO =====================
+
+\newcommand{\tituloProyecto}{El título del proyecto va aquí}
+\newcommand{\areaConacyt}{VII}
+\newcommand{\areaConacytNombre}{Ingenierías y tecnologías}
+\newcommand{\nombreAlumno}{Nombre(s) apellido paterno y materno del estudiante}
+\newcommand{\gradoAsesorTecnico}{Grado}
+\newcommand{\nombreAsesorTecnico}{Nombre(s) apellido paterno y materno del(@) asesor@ técnic@}
+\newcommand{\gradoAsesorAcademico}{Grado}
+\newcommand{\nombreAsesorAcademico}{Nombre(s) apellido paterno y materno del(@) asesor@ académic@}
+\newcommand{\lugarFecha}{Juan C. Bonilla, Puebla, México.}
+\newcommand{\fechaCuatrimestre}{Fecha fin de cuatrimestre}
+\newcommand{\carreraPortada}{Ingeniería en Tecnologías de la Información}
+\newcommand{\carreraPie}{Ingeniería en Tecnologías de la Información}
+\newcommand{\nombreAlumnoContraportada}{Nombre del alumno}
+\newcommand{\nombreAsesorTecnicoContraportada}{Nombre del asesor técnico}
+\newcommand{\nombreAsesorAcademicoContraportada}{Nombre del asesor académico}
+
+% ===================== ENCABEZADO / PIE DE PÁGINA =====================
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\bfseries UPPuebla -- \carreraPie}
+\fancyfoot[R]{\footnotesize\bfseries\thepage}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+    \fancyfoot[L]{\footnotesize\bfseries UPPuebla -- \carreraPie}
+    \fancyfoot[R]{\footnotesize\bfseries\thepage}
+}
+
+\fancypagestyle{sinpie}{
+    \fancyhf{}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ===================== FORMATO DE TÍTULOS =====================
+% Capítulos: "1. Introducción"
+\titleformat{\chapter}[block]
+  {\bfseries\fontsize{20}{24}\selectfont}
+  {\thechapter.}
+  {0.4em}
+  {}
+  [\vspace{2pt}{\color{uppurple}\titlerule[1.5pt]}\vspace{6pt}]
+\titlespacing*{\chapter}{0pt}{0pt}{6pt}
+
+\titleformat{\section}
+  {\bfseries\normalsize}
+  {\thesection.}
+  {0.4em}
+  {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+\titleformat{\subsection}
+  {\bfseries\normalsize}
+  {\thesubsection}
+  {0.4em}
+  {}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+\setcounter{secnumdepth}{3}
+
+\newcommand{\tituloSinNumero}[1]{%
+  \begingroup
+  \bfseries\fontsize{20}{24}\selectfont #1\par
+  \vspace{2pt}{\color{uppurple}\rule{\linewidth}{1.5pt}}\vspace{10pt}
+  \endgroup
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\begin{document}
+
+% ===================== PORTADA =====================
+\thispagestyle{sinpie}
+\setlength{\fboxrule}{1.6pt}
+\setlength{\fboxsep}{0pt}
+\noindent
+\fcolorbox{uppurple}{white}{%
+\begin{minipage}[t][\dimexpr\textheight-2\fboxrule-18pt\relax][c]{\dimexpr\textwidth-2\fboxrule\relax}
+\centering
+
+\textbf{\Large UNIVERSIDAD POLITÉCNICA DE PUEBLA}\\[4pt]
+\textbf{\large\carreraPortada}
+
+\vspace{22pt}
+\includegraphics[width=5cm]{logo.png}
+\vspace{22pt}
+
+\textbf{\LARGE Proyecto de Estadía Profesional}
+
+\vspace{14pt}
+{\color{uppurple}\Large ``\tituloProyecto''}
+
+\vspace{12pt}
+\large Área temática del CONACYT: \areaConacyt\\
+\areaConacytNombre
+\normalsize
+
+\vspace{18pt}
+\textbf{\large Presenta:}\\[4pt]
+{\color{uppurple}\Large\textbf{\nombreAlumno}}\\
+{\color{uppurple}\textbf{(Utilizar mayúsculas y minúsculas)}}
+
+\vspace{20pt}
+\textbf{\large Asesor técnico}\\[4pt]
+{\color{uppurple}\gradoAsesorTecnico.\ \nombreAsesorTecnico}
+
+\vspace{12pt}
+\textbf{\large Asesor académico}\\[4pt]
+{\color{uppurple}\gradoAsesorAcademico.\ \nombreAsesorAcademico}
+
+\vspace{26pt}
+\begin{minipage}{0.85\linewidth}
+\raggedright
+\lugarFecha\hfill{\color{uppurple}\fechaCuatrimestre}
+\end{minipage}
+
+\end{minipage}%
+}
+\clearpage
+
+% ===================== RESUMEN =====================
+\tituloSinNumero{Resumen}
+
+Describir brevemente el contenido del trabajo, no más de 3000 palabras,
+indicando el contenido de cada sección que se encuentra en el documento.
+
+Se recomienda no exceder de una página.
+
+Se elabora al final
+
+% ===================== ÍNDICE =====================
+\clearpage
+\renewcommand{\contentsname}{Índice} 
+\tableofcontents
+\clearpage
+
+% ===================== ÍNDICE DE FIGURAS =====================
+\clearpage
+\renewcommand{\listfigurename}{Índice de figuras}
+\listoffigures
+\clearpage
+
+% ===================== ÍNDICE DE TABLAS =====================
+\clearpage
+\renewcommand{\listtablename}{Índice de Tablas}
+\listoftables
+\clearpage
+
+% ===================== 1. INTRODUCCIÓN =====================
+\clearpage
+\chapter{Introducción}
+
+Incluir una pequeña descripción del contenido del capítulo.
+
+\section{Descripción del problema o necesidad}
+
+En esta sub-sección se debe hacer una descripción del problema que se
+resolverá.
+
+Describir claramente la situación que se desea solucionar.
+
+\section{Justificación}
+
+Describir las razones que hacen importante la propuesta, qué la
+diferencia de las demás, por las que se eligió el tema.
+
+Uno de los métodos prácticos y sencillos para el planteamiento de la
+justificación es por medio de dar respuesta a las siguientes
+interrogantes: ¿Por qué este tema y no otros?, ¿Cómo se resolverá el
+problema?, ¿En qué va a mejorar el servicio de la empresa?, ¿Cuál es la
+relevancia del estudio para el cliente o usuario?, ¿Con qué herramientas
+se cuentan para el desarrollo?, ¿En qué forma va a impactar en el
+desarrollo de la sociedad?, ¿Con qué herramientas se cuentan para el
+desarrollo del proyecto?
+
+\section{Objetivo General y Específicos}
+
+El objetivo general: puede ser elaborado de diferentes formas, la más
+adecuada que se sugiere es con verbos operativos, tales como: diseñar,
+proponer, elaborar, mejorar, adecuar, etc., pero siempre redactado de
+manera sencilla, clara, sin tecnicismos.
+
+El objetivo general da origen a los objetivos específicos que indican lo
+que se pretende realizar en cada una de las etapas del trabajo. Estos
+objetivos deben ser evaluados en cada paso para conocer los distintos
+niveles de resultados.
+
+En particular, los objetivos específicos prestan de manera cuantificable
+lo que se quiere determinar, comparar, conocer o analizar en función del
+objetivo general de la investigación.
+
+\textbf{Ejemplo}:
+
+Objetivo general: Desarrollar\ldots{}
+
+Objetivos específicos:
+\begin{enumerate}[itemsep=2pt]
+    \item
+    \item
+    \item
+    \item
+\end{enumerate}
+
+% ===================== 2. METODOLOGÍA Y HERRAMIENTAS =====================
+\chapter{Metodología y herramientas}
+
+Incluir una pequeña descripción del contenido del capítulo.
+
+En este capítulo se presentará la fundamentación teórica en que se basa
+el desarrollo del proyecto, la cual incluirá:
+
+\begin{itemize}[itemsep=2pt]
+    \item La descripción de la metodología empleada (sección 2.1 con las
+    sub-secciones que se requieran).
+    \item Las características, ventajas y desventajas de las herramientas
+    tecnológicas utilizadas (sección 2.2 con las sub-secciones que se
+    requieran).
+    \item Razones por las cuales se decidió el uso de éstas.
+\end{itemize}
+
+En otras palabras, los pasos (junto con su descripción) que se siguieron
+para llevar a cabo el proyecto, así como la descripción de las
+herramientas utilizadas.
+
+No olvidar colocar las referencias bibliográficas consultadas, para lo
+cual en el texto se hará referencia a la bibliografía de donde se obtuvo
+la información que se presenta.
+
+\textbf{Ejemplo:} En el documento podría aparecer:
+
+Scrum se compone de las siguientes fases [2]:
+
+Y en la bibliografía (NO AQUÍ) la referencia sería:
+
+[2] Satpathy, Tridibesh. ``Una Guía Para el Cuerpo de Conocimiento de
+Scrum (Guía SBOK)''. Editorial SCRUMstudy, 2016. Disponible en:
+\url{https://www.scrumstudy.com/SBOK/SCRUMstudy-SBOK-Guide-2016-spanish.pdf}
+
+\section{Metodología empleada}
+
+\section{Herramientas tecnológicas utilizadas}
+
+% ===================== 3. RESULTADOS =====================
+\chapter{Resultados}
+
+Incluir una pequeña descripción del contenido del capítulo.
+
+De acuerdo con la metodología planteada en el capítulo 2, se deberá
+describir cómo es que se cubrió cada paso o etapa sin olvidar ninguno de
+ellos.
+
+El capítulo tendrá tantas secciones como etapas tenga la metodología,
+mostrando los resultados de la aplicación de la metodología, es muy
+importante colocar imágenes.
+
+% ===================== 4. CONCLUSIONES Y RECOMENDACIONES =====================
+\chapter{Conclusiones y recomendaciones}
+
+Aquí se hará un resumen breve de los elementos obtenidos como resultado
+de la elaboración del proyecto, principalmente los hallazgos y
+experiencias obtenidas, se remota la participación del alumno en la
+solución del problema de manera concluyente, se sintetizan las
+evaluaciones realizadas al proyecto y se resalta la aportación que el
+trabajo recepcional presenta tanto a la institución objeto de estudio
+como a la sociedad en general. Ser muy claro en determinar que se
+alcanzaron los objetivos y la forma en la que se cumplió el objetivo
+general.
+
+Finalmente, se pondrán las recomendaciones para trabajos, emanados del
+proyecto, que futuros profesionales quieran continuar.
+
+% ===================== 5. ANEXOS =====================
+\chapter{Anexos}
+
+Son documentos que sustentan testimonialmente la veracidad del contenido
+del trabajo recepcional.
+
+Cada anexo que se coloque se numera con letras A, B, etc.
+
+Si se presentan formatos o documentos oficiales, estos pueden ser
+originales o en otro sistema de impresión con estricta legibilidad y
+dentro de los márgenes establecidos del trabajo, si se trata de código
+este deberá de ir en letra Courier New de tamaño 8 o 10:
+
+{\fontfamily{pcr}\selectfont\small
+\begin{verbatim}
+
+\end{verbatim}
+}
+
+Esta sección es opcional, en caso de no requerirla se debe eliminar
+también del índice.
+
+% ===================== 6. REFERENCIAS BIBLIOGRÁFICAS =====================
+\chapter{Referencias bibliográficas}
+
+\nocite{*}
+\bibliographystyle{ieeetr}
+
+\begingroup
+\renewcommand{\chapter}[2]{}
+\renewcommand{\section}[2]{}
+\bibliography{references}
+\endgroup
+
+% ===================== CONTRAPORTADA =====================
+\clearpage
+\thispagestyle{plain}
+\vspace*{3cm}
+\begin{center}
+\includegraphics[width=3.6cm]{logo.png}
+
+\vspace{2cm}
+Universidad Politécnica de Puebla\\
+\carreraPie
+
+\vspace{10pt}
+\textit{\nombreAlumnoContraportada}\\
+\textit{\nombreAsesorTecnicoContraportada}\\
+\textit{\nombreAsesorAcademicoContraportada}
+
+\vspace{18pt}
+Este documento se distribuye para los términos de la\\
+Licencia 2.5 Creative Commons (CC-BC-NC-ND 2.5 MX)
+\end{center}
+
+\end{document}
